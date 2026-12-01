@@ -3,7 +3,14 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
 
-export default defineConfig({
+export default defineConfig(() => ({
+  base: process.env.GITHUB_PAGES === "true" ? "/Portfolio/" : "/",
+  test: {
+    globals: true,
+    environment: "happy-dom",
+    setupFiles: "./src/test/setup.ts",
+    css: true,
+  },
   plugins: [
     react(),
     tailwindcss(),
@@ -58,4 +65,4 @@ export default defineConfig({
       },
     }),
   ],
-});
+}));
